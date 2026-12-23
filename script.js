@@ -68,12 +68,12 @@
           var b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
           if (d2 < 18000) {
             var alpha = (1 - d2 / 18000) * 0.32;
-            ctx.strokeStyle = 'rgba(106,167,255,' + alpha.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(255,159,28,' + alpha.toFixed(3) + ')';
             ctx.lineWidth = 0.7;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        ctx.fillStyle = 'rgba(87,224,160,0.85)';
+        ctx.fillStyle = 'rgba(255,214,10,0.9)';
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
       raf = window.requestAnimationFrame(frame);
