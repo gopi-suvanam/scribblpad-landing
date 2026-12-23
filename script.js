@@ -186,9 +186,9 @@
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.name.value.trim();
-      var email = form.email.value.trim();
-      var msg = form.msg.value.trim();
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var msg = document.getElementById('msg').value.trim();
 
       if (!name || !email || !msg) {
         noteEl.style.color = '#ff8b8b';
@@ -208,29 +208,62 @@
       noteEl.style.color = '';
       noteEl.textContent = '';
 
-      var body = new URLSearchParams();
-      body.append(ENTRY_NAME, name);
-      body.append(ENTRY_REQ, msg);
-      body.append('emailAddress', email);
-      body.append('fvv', '1');
-      body.append('pageHistory', '0');
+      // Post the real form into a hidden target: this is the reliable way to
+      // submit to a Google Form from a static page. A cross-origin fetch in
+      // no-cors mode always "succeeds" even when Google rejects the entry.
+      var sink = document.getElementById('gf-sink');
+      if (!sink) {
+        sink = document.createElement('iframe');
+        sink.id = 'gf-sink';
+        sink.name = 'gf-sink';
+        sink.style.display = 'none';
+        sink.setAttribute('aria-hidden', 'true');
+        sink.setAttribute('title', 'Form submission');
+        document.body.appendChild(sink);
+      }
 
-      fetch(FORM_ACTION, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
-      }).then(function () {
-        form.reset();
-        noteEl.style.color = '';
-        noteEl.textContent = 'Thanks — that is in. We will come back to you.';
-      }).catch(function () {
+      function hidden(fieldName, value) {
+        var input = form.querySelector('input[type=hidden][name="' + fieldName + '"]');
+        if (!input) {
+          input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = fieldName;
+          form.appendChild(input);
+        }
+        input.value = value;
+      }
+      hidden(ENTRY_NAME, name);
+      hidden(ENTRY_REQ, msg);
+      hidden('emailAddress', email);
+      hidden('fvv', '1');
+      hidden('pageHistory', '0');
+
+      form.setAttribute('action', FORM_ACTION);
+      form.setAttribute('method', 'post');
+      form.setAttribute('target', 'gf-sink');
+
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
         noteEl.style.color = '#ff8b8b';
         noteEl.textContent = 'That did not go through. Write to gopi@scribbler.live instead.';
-      }).then(function () {
         btn.disabled = false;
         btn.textContent = label;
-      });
+      }, 12000);
+
+      sink.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        form.reset();
+        noteEl.style.color = '';
+        noteEl.textContent = 'Thanks. We will come back to you at the email you left. If you do not hear within a day, write to gopi@scribbler.live.';
+        btn.disabled = false;
+        btn.textContent = label;
+      };
+
+      form.submit();
     });
   }
 
