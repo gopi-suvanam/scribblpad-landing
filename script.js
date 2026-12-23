@@ -176,6 +176,64 @@
   [tokens, price, hw].forEach(function (el) { if (el) el.addEventListener('input', calc); });
   if (tokens && price && hw) calc();
 
+  /* ---------- contact form -> Google Form (direct POST) ---------- */
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScr1efhRJKlxf0eaCnf0CbL4pWTjW9f9tqxUvo8Tg7ylUJhpg/formResponse';
+  var ENTRY_NAME = 'entry.424968640';
+  var ENTRY_REQ = 'entry.562598605';
+
+  var form = document.getElementById('contact-form');
+  var noteEl = document.getElementById('form-note');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.name.value.trim();
+      var email = form.email.value.trim();
+      var msg = form.msg.value.trim();
+
+      if (!name || !email || !msg) {
+        noteEl.style.color = '#ff8b8b';
+        noteEl.textContent = 'Name, email and a line about the workload, please.';
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        noteEl.style.color = '#ff8b8b';
+        noteEl.textContent = 'That email does not look right.';
+        return;
+      }
+
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      noteEl.style.color = '';
+      noteEl.textContent = '';
+
+      var body = new URLSearchParams();
+      body.append(ENTRY_NAME, name);
+      body.append(ENTRY_REQ, msg);
+      body.append('emailAddress', email);
+      body.append('fvv', '1');
+      body.append('pageHistory', '0');
+
+      fetch(FORM_ACTION, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      }).then(function () {
+        form.reset();
+        noteEl.style.color = '';
+        noteEl.textContent = 'Thanks — that is in. We will come back to you.';
+      }).catch(function () {
+        noteEl.style.color = '#ff8b8b';
+        noteEl.textContent = 'That did not go through. Write to gopi@scribbler.live instead.';
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  }
+
   /* ---------- year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
