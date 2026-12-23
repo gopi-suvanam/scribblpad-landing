@@ -191,3 +191,11 @@ details p{margin-top:12px;color:var(--ink-2);font-size:.95rem}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+.form-privacy{grid-column:1/-1;margin:0;font-size:.78rem;color:var(--ink-3)}
+
+.form-embed{margin-top:34px;max-width:640px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.form-embed iframe{display:block;width:100%;border:0;height:820px}
+.form-fallback{margin-top:16px;font-size:.86rem;color:var(--ink-3)}
+.form-fallback a{color:var(--accent);border-bottom:1px solid rgba(255,214,10,.35)}
+@media (max-width:900px){.form-embed iframe{height:900px}}

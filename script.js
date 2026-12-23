@@ -176,33 +176,6 @@
   [tokens, price, hw].forEach(function (el) { if (el) el.addEventListener('input', calc); });
   if (tokens && price && hw) calc();
 
-  /* ---------- contact form ---------- */
-  var form = document.getElementById('contact-form');
-  var noteEl = document.getElementById('form-note');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.name.value.trim();
-      var email = form.email.value.trim();
-      var msg = form.msg.value.trim();
-      if (!name || !email || !msg) {
-        noteEl.style.color = '#ff8b8b';
-        noteEl.textContent = 'Name, email and a line about the workload, please.';
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        noteEl.style.color = '#ff8b8b';
-        noteEl.textContent = 'That email does not look right.';
-        return;
-      }
-      var subject = encodeURIComponent('ScribblPad enquiry — ' + name);
-      var body = encodeURIComponent(msg + '\n\n' + name + '\n' + email);
-      window.location.href = 'mailto:gopi@scribbler.live?subject=' + subject + '&body=' + body;
-      noteEl.style.color = '';
-      noteEl.textContent = 'Opening your mail client. If nothing happens, write to gopi@scribbler.live.';
-    });
-  }
-
   /* ---------- year ---------- */
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
