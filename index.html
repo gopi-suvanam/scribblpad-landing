@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScribblPad — Run AI inference on hardware you already own</title>
+<meta name="description" content="ScribblPad serves video, audio, LLM and image models locally, on a workstation, a single GPU server or a rack. No cloud round trip, no per-token bill, data never leaves the site." />
+<meta name="theme-color" content="#07080c" />
+<meta property="og:title" content="ScribblPad — Run AI inference on hardware you already own" />
+<meta property="og:description" content="Video, audio, LLM and image models served locally on a workstation, a GPU server or a rack." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://scribblpad.in" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0d12'/%3E%3Cpath d='M28 66V34h10l12 18 12-18h10v32H62V48l-12 17-12-17v18z' fill='%2357e0a0'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="ScribblPad home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">ScribblPad</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#workloads">Workloads</a>
+      <a href="#deploy">Deployments</a>
+      <a href="#how">How it works</a>
+      <a href="#maths">Cost</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm btn-primary" href="#contact">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Local inference, production grade</p>
+      <h1>Run AI inference on<br /><em>hardware you already own.</em></h1>
+      <p class="lede">ScribblPad serves video, audio, LLM and image models locally — on a workstation, a single GPU server, or a full rack. No cloud round trip. No per-token bill. Data never leaves the site.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Book a demo</a>
+        <a class="btn btn-ghost" href="#workloads">See what it runs</a>
+      </div>
+      <dl class="hero-stats">
+        <div class="reveal"><dt>Deployment</dt><dd>1 box to a rack</dd></div>
+        <div class="reveal"><dt>Workloads</dt><dd>Video · Audio · LLM · Image</dd></div>
+        <div class="reveal"><dt>Billing</dt><dd>Per device, not per token</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Why local">
+    <div class="wrap strip-grid">
+      <div class="strip-item reveal">
+        <h3>Your hardware</h3>
+        <p>Runs on the machines you have or buy, across NVIDIA, AMD and Intel accelerators. No proprietary appliance.</p>
+      </div>
+      <div class="strip-item reveal">
+        <h3>One stack</h3>
+        <p>Model selection, quantisation, memory management, batching and an API, instead of five tools wired together.</p>
+      </div>
+      <div class="strip-item reveal">
+        <h3>Predictable cost</h3>
+        <p>The box is a fixed cost you can depreciate. The thousandth request costs the same as the first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workloads">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Workloads</p>
+        <h2>Four pipelines, one runtime</h2>
+        <p class="sub">Pick the one you came for.</p>
+      </header>
+
+      <div class="tabs" role="tablist" aria-label="Workloads">
+        <button class="tab is-active" role="tab" aria-selected="true" aria-controls="p-video" id="t-video">Video</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-audio" id="t-audio">Audio</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-llm" id="t-llm">LLM</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-image" id="t-image">Image</button>
+      </div>
+
+      <div class="panels">
+        <article class="panel is-active" id="p-video" role="tabpanel" aria-labelledby="t-video">
+          <h3>Many camera streams, decoded and scored on one box</h3>
+          <p>Ingest RTSP feeds, decode them on the GPU, and run detection, tracking or classification per stream. Alerts stay inside the network, and nothing is uploaded.</p>
+          <ul class="ticks">
+            <li>Multi-stream decode and inference on a single GPU</li>
+            <li>Per-stream models, thresholds and zones</li>
+            <li>Works where the network is closed, which is where most cameras are</li>
+          </ul>
+        </article>
+        <article class="panel" id="p-audio" role="tabpanel" aria-labelledby="t-audio" hidden>
+          <h3>Speech in, speech out, in real time</h3>
+          <p>Transcription, diarisation, translation and speech synthesis running locally, for call recording, meeting notes or voice interfaces that cannot go through a third party.</p>
+          <ul class="ticks">
+            <li>Streaming transcription with speaker separation</li>
+            <li>Text to speech with the voices your product needs</li>
+            <li>Audio never leaves the premises, which is often the whole requirement</li>
+          </ul>
+        </article>
+        <article class="panel" id="p-llm" role="tabpanel" aria-labelledby="t-llm" hidden>
+          <h3>Chat, retrieval and agents on-prem</h3>
+          <p>Serve open-weight models behind an API your applications already understand, with retrieval over your own documents and tool-using agents on top.</p>
+          <ul class="ticks">
+            <li>Quantised models sized to the memory you have</li>
+            <li>Continuous batching so one box serves many users</li>
+            <li>An OpenAI-compatible endpoint, so existing code keeps working</li>
+          </ul>
+        </article>
+        <article class="panel" id="p-image" role="tabpanel" aria-labelledby="t-image" hidden>
+          <h3>Classify or generate, at the edge</h3>
+          <p>Quality inspection on a line, document and form extraction, or image generation where the source material is confidential.</p>
+          <ul class="ticks">
+            <li>Vision models for inspection and extraction</li>
+            <li>Diffusion models for on-site generation</li>
+            <li>Batch and queue handling built in</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="deploy">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Deployments</p>
+        <h2>Start on a desk. Grow to a rack.</h2>
+        <p class="sub">The same software, sized to the machine.</p>
+      </header>
+      <div class="cards">
+        <article class="card reveal">
+          <h3>Workstation</h3>
+          <p class="card-tag">One machine, one team</p>
+          <p>A single GPU box for a department: a few models, a handful of concurrent users, prototypes that become internal tools.</p>
+        </article>
+        <article class="card reveal">
+          <h3>GPU server</h3>
+          <p class="card-tag">One site, many users</p>
+          <p>A server in the rack serving chat, retrieval and vision to the whole building, with the models and memory managed for you.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Rack</h3>
+          <p class="card-tag">Many workloads, one control plane</p>
+          <p>Multiple nodes, multiple models, one place to deploy, route and watch them. Sized for production throughput, not demos.</p>
+        </article>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="size-table">
+          <caption>Sizing guide — what fits where</caption>
+          <thead>
+            <tr><th scope="col">Machine</th><th scope="col">GPU memory</th><th scope="col">Model class</th><th scope="col">Typical load</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Workstation</td><td>16–24 GB</td><td>Up to ~14B quantised</td><td>1–5 concurrent users, a few video streams</td></tr>
+            <tr><td>GPU server</td><td>48–96 GB</td><td>Up to ~70B quantised</td><td>10–40 concurrent users, a camera wall</td></tr>
+            <tr><td>Rack</td><td>Adds per node</td><td>Any open-weight model</td><td>Production throughput, many models at once</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>Four steps from box to API</h2>
+      </header>
+      <ol class="steps">
+        <li class="reveal"><span class="step-n">01</span><h3>Detect the hardware</h3><p>ScribblPad reads the CPU, GPU and NPU it finds, and the memory each one can actually address.</p></li>
+        <li class="reveal"><span class="step-n">02</span><h3>Pick and quantise</h3><p>It chooses a model that fits and a precision that holds quality, instead of making you read release notes.</p></li>
+        <li class="reveal"><span class="step-n">03</span><h3>Serve it</h3><p>Continuous batching, KV cache management and scheduling, so one machine serves many callers.</p></li>
+        <li class="reveal"><span class="step-n">04</span><h3>Expose it</h3><p>An API and an agent layer on top, so your applications talk to it the way they talk to a cloud provider.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="maths">
+    <div class="wrap maths-wrap">
+      <div class="maths-copy">
+        <p class="kicker">The maths</p>
+        <h2>Where the per-token bill goes</h2>
+        <p class="sub">Move the sliders. This is arithmetic, not a forecast — it uses your numbers, not ours.</p>
+      </div>
+      <div class="calc reveal" role="group" aria-label="Cost comparison">
+        <div class="calc-row">
+          <label for="tokens">Tokens per month <output id="tokens-out">300M</output></label>
+          <input type="range" id="tokens" min="10" max="3000" value="300" step="10" />
+        </div>
+        <div class="calc-row">
+          <label for="price">Cloud price per 1M tokens <output id="price-out">$0.60</output></label>
+          <input type="range" id="price" min="10" max="1500" value="60" step="10" />
+        </div>
+        <div class="calc-row">
+          <label for="hw">Hardware cost <output id="hw-out">$12,000</output></label>
+          <input type="range" id="hw" min="3000" max="120000" value="12000" step="500" />
+        </div>
+        <div class="calc-out">
+          <div><span class="calc-label">Cloud, per month</span><strong id="cloud-cost">$180</strong></div>
+          <div><span class="calc-label">Break-even</span><strong id="breakeven">66 months</strong></div>
+          <div><span class="calc-label">Cloud, per year</span><strong id="cloud-year">$2,160</strong></div>
+        </div>
+        <p class="calc-note" id="calc-note">At this volume the cloud is cheaper. Local pays back when volume, privacy or latency decides it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Who it is for</p>
+        <h2>Places where the data cannot leave</h2>
+      </header>
+      <div class="who-grid">
+        <div class="who reveal"><h3>Financial services</h3><p>Client records, deal documents and models that a regulator expects to stay inside the perimeter.</p></div>
+        <div class="who reveal"><h3>Healthcare</h3><p>Imaging and records that cannot be sent to a third-party API, and latency that matters at the bedside.</p></div>
+        <div class="who reveal"><h3>Manufacturing</h3><p>Inspection on the line, where a round trip to a data centre is too slow and the factory network is closed.</p></div>
+        <div class="who reveal"><h3>Media</h3><p>Unreleased footage and audio, transcribed and indexed before anyone outside the building sees it.</p></div>
+        <div class="who reveal"><h3>Education</h3><p>Labs that want students on real models without per-seat cloud spend or an internet dependency.</p></div>
+        <div class="who reveal"><h3>Government</h3><p>Residency requirements that rule out foreign APIs, and sites with no reliable connection.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap faq-wrap">
+      <header class="sec-head">
+        <p class="kicker">FAQ</p>
+        <h2>The questions that come up first</h2>
+      </header>
+      <details class="reveal"><summary>What hardware does it need?</summary><p>An NVIDIA, AMD or Intel GPU with enough memory for the model you want to run. A workstation is enough to start; the same software scales to a rack. We size the machine with you before you buy anything.</p></details>
+      <details class="reveal"><summary>Which models can it serve?</summary><p>Open-weight models — Llama, Qwen, Mistral, Gemma, Whisper-class speech models, and the common vision and detection families. If a model can run on your hardware, ScribblPad can serve it.</p></details>
+      <details class="reveal"><summary>How do my applications talk to it?</summary><p>Over an HTTP API, with an OpenAI-compatible endpoint for chat and embeddings, so most existing code works with a change of base URL.</p></details>
+      <details class="reveal"><summary>How is it licensed?</summary><p>Per device, per year, with support included. Volume and site licences for campuses and enterprises. No per-token metering.</p></details>
+      <details class="reveal"><summary>What about updates and support?</summary><p>Model updates and runtime updates ship as part of the licence, and support runs from Mumbai.</p></details>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap cta-inner">
+      <h2>Tell us your workload. We will size the box.</h2>
+      <p>Model, throughput, concurrency, and where it has to run. We will come back with a machine spec and a licence quote.</p>
+      <form class="cta-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="msg">What do you need to run?</label>
+          <textarea id="msg" name="msg" rows="3" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send</button>
+        <p class="form-note" id="form-note" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <span class="brand-name">ScribblPad</span>
+      <p class="foot-sub">Edge AI inference. Built by Scribbler Live Technology Pvt Ltd, Mumbai.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:gopi@scribbler.live">gopi@scribbler.live</a>
+      <a href="https://scribbler.live" rel="noopener">Scribbler</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal"><p>© <span id="year">2026</span> Scribbler Live Technology Pvt Ltd. CIN U62013MH2025PTC454594.</p></div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
